@@ -1,0 +1,712 @@
+/* =========================================================
+   نظام إدارة النتائج - ملف التنسيقات
+   ========================================================= */
+
+:root {
+    --primary: #4f46e5;
+    --primary-600: #4338ca;
+    --violet: #7c3aed;
+    --amber: #f59e0b;
+    --orange: #f97316;
+    --success: #10b981;
+    --danger: #ef4444;
+    --bg: #f3f5fb;
+    --card: #ffffff;
+    --text: #1e293b;
+    --muted: #64748b;
+    --border: #e6e9f2;
+    --radius: 1.25rem;
+    --shadow: 0 12px 32px -14px rgba(30, 41, 59, 0.22);
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    font-family: "Cairo", system-ui, -apple-system, "Segoe UI", Tahoma, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    margin: 0;
+}
+
+main {
+    flex: 1;
+}
+
+/* ================= الهيدر ================= */
+.app-hero {
+    position: relative;
+    overflow: hidden;
+    color: #fff;
+    background: linear-gradient(135deg, #1e1b4b 0%, #4338ca 50%, #7c3aed 100%);
+    padding-bottom: 2.5rem;
+}
+
+.app-hero::before,
+.app-hero::after {
+    content: "";
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(10px);
+    opacity: 0.35;
+    pointer-events: none;
+}
+
+.app-hero::before {
+    width: 380px;
+    height: 380px;
+    background: radial-gradient(circle, #a78bfa 0%, transparent 70%);
+    top: -140px;
+    left: -100px;
+}
+
+.app-hero::after {
+    width: 320px;
+    height: 320px;
+    background: radial-gradient(circle, #f59e0b 0%, transparent 70%);
+    bottom: -160px;
+    right: -60px;
+}
+
+.brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+    color: #fff;
+    text-decoration: none;
+    font-weight: 800;
+    font-size: 1.3rem;
+}
+
+.brand:hover {
+    color: #fff;
+}
+
+.brand-icon {
+    width: 42px;
+    height: 42px;
+    border-radius: 0.9rem;
+    display: grid;
+    place-items: center;
+    background: rgba(255, 255, 255, 0.18);
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    font-size: 1.3rem;
+}
+
+.hero-pill {
+    align-items: center;
+    gap: 0.4rem;
+    padding: 0.4rem 0.9rem;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.12);
+    border: 1px solid rgba(255, 255, 255, 0.22);
+    font-size: 0.85rem;
+    font-weight: 600;
+}
+
+.hero-content {
+    padding: 1.5rem 0 0.5rem;
+}
+
+.hero-content h1 {
+    font-weight: 800;
+    font-size: clamp(1.9rem, 4.5vw, 3rem);
+    margin-bottom: 0.5rem;
+    letter-spacing: -0.5px;
+}
+
+.hero-content .lead {
+    opacity: 0.88;
+    font-size: clamp(0.95rem, 2vw, 1.15rem);
+}
+
+/* بطاقات الإحصائيات */
+.stat-card {
+    display: flex;
+    align-items: center;
+    gap: 0.9rem;
+    padding: 1rem 1.15rem;
+    border-radius: 1rem;
+    background: rgba(255, 255, 255, 0.12);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    transition: transform 0.25s ease, background 0.25s ease;
+    height: 100%;
+}
+
+.stat-card:hover {
+    transform: translateY(-3px);
+    background: rgba(255, 255, 255, 0.18);
+}
+
+.stat-icon {
+    flex-shrink: 0;
+    width: 48px;
+    height: 48px;
+    border-radius: 0.9rem;
+    display: grid;
+    place-items: center;
+    font-size: 1.35rem;
+    background: rgba(255, 255, 255, 0.2);
+}
+
+.stat-value {
+    font-size: 1.65rem;
+    font-weight: 800;
+    line-height: 1.1;
+}
+
+.stat-label {
+    font-size: 0.82rem;
+    opacity: 0.85;
+}
+
+/* ================= البطاقات ================= */
+.app-card {
+    --bs-border-radius: 0.8rem;
+    --bs-border-radius-lg: 0.95rem;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    background: var(--card);
+    overflow: hidden;
+}
+
+.app-card-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    padding: 1.1rem 1.5rem;
+    border-bottom: 1px solid var(--border);
+    background: linear-gradient(180deg, #ffffff, #f9faff);
+}
+
+.app-card-header h2 {
+    font-size: 1.1rem;
+    font-weight: 700;
+    margin: 0;
+    display: flex;
+    align-items: center;
+    gap: 0.65rem;
+}
+
+.header-icon {
+    width: 38px;
+    height: 38px;
+    border-radius: 0.75rem;
+    display: grid;
+    place-items: center;
+    background: rgba(79, 70, 229, 0.1);
+    color: var(--primary);
+}
+
+.header-icon.amber {
+    background: rgba(245, 158, 11, 0.14);
+    color: #d97706;
+}
+
+.count-badge {
+    padding: 0.3rem 0.85rem;
+    border-radius: 999px;
+    background: rgba(79, 70, 229, 0.1);
+    color: var(--primary);
+    font-weight: 700;
+    font-size: 0.85rem;
+}
+
+.mercy-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.25rem;
+    padding: 0.3rem 0.85rem;
+    border-radius: 999px;
+    background: #fff7ed;
+    color: #c2410c;
+    border: 1px solid #fed7aa;
+    font-weight: 700;
+    font-size: 0.85rem;
+}
+
+/* ================= النموذج ================= */
+.form-label {
+    font-weight: 700;
+    font-size: 0.92rem;
+    color: #334155;
+}
+
+.subject-label {
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+    font-size: 0.82rem;
+    font-weight: 600;
+    color: var(--muted);
+    margin-bottom: 0.3rem;
+}
+
+.dot {
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    display: inline-block;
+}
+
+.dot-1 { background: #6366f1; }
+.dot-2 { background: #10b981; }
+.dot-3 { background: #f59e0b; }
+
+.form-control {
+    padding: 0.65rem 0.9rem;
+    border-color: var(--border);
+    background-color: #fbfcff;
+    transition: border-color 0.2s, box-shadow 0.2s, background-color 0.2s;
+}
+
+.form-control:focus {
+    border-color: var(--primary);
+    background-color: #fff;
+    box-shadow: 0 0 0 0.25rem rgba(79, 70, 229, 0.15);
+}
+
+.form-control.is-invalid {
+    background-color: #fff8f8;
+}
+
+.input-group-text {
+    background: #f1f3fb;
+    border-color: var(--border);
+    color: var(--muted);
+}
+
+.hint {
+    font-size: 0.8rem;
+    color: var(--muted);
+}
+
+kbd {
+    background: #1e293b;
+    font-family: inherit;
+    font-size: 0.75rem;
+}
+
+/* ================= صناديق الرسائل ================= */
+.error-box,
+.success-box {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.6rem;
+    padding: 0.85rem 1rem;
+    border-radius: 0.9rem;
+    margin-bottom: 1rem;
+    font-weight: 600;
+    font-size: 0.92rem;
+    line-height: 1.6;
+}
+
+.error-box {
+    background: #fef2f2;
+    border: 1px solid #fecaca;
+    border-inline-start: 5px solid var(--danger);
+    color: #b91c1c;
+}
+
+.success-box {
+    background: #ecfdf5;
+    border: 1px solid #a7f3d0;
+    border-inline-start: 5px solid var(--success);
+    color: #047857;
+    animation: slideIn 0.35s ease;
+}
+
+.error-box:empty,
+.success-box:empty {
+    display: none;
+}
+
+.error-box i,
+.success-box i {
+    font-size: 1.15rem;
+    margin-top: 0.1rem;
+}
+
+.shake {
+    animation: shake 0.45s ease;
+}
+
+@keyframes shake {
+    0%, 100% { transform: translateX(0); }
+    20% { transform: translateX(-8px); }
+    40% { transform: translateX(8px); }
+    60% { transform: translateX(-5px); }
+    80% { transform: translateX(5px); }
+}
+
+@keyframes slideIn {
+    from { opacity: 0; transform: translateY(-6px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* ================= الأزرار ================= */
+.btn-grad-primary,
+.btn-grad-mercy {
+    border: none;
+    color: #fff;
+    font-weight: 700;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    transition: transform 0.2s ease, box-shadow 0.2s ease, filter 0.2s ease;
+}
+
+.btn-grad-primary {
+    background: linear-gradient(135deg, var(--primary), var(--violet));
+    box-shadow: 0 10px 22px -10px rgba(79, 70, 229, 0.7);
+}
+
+.btn-grad-mercy {
+    background: linear-gradient(135deg, var(--amber), var(--orange));
+    box-shadow: 0 10px 22px -10px rgba(249, 115, 22, 0.7);
+}
+
+.btn-grad-primary:hover,
+.btn-grad-mercy:hover,
+.btn-grad-primary:focus-visible,
+.btn-grad-mercy:focus-visible {
+    color: #fff;
+    transform: translateY(-2px);
+    filter: brightness(1.05);
+}
+
+.btn-grad-primary:active,
+.btn-grad-mercy:active {
+    transform: translateY(0);
+}
+
+.btn-soft,
+.btn-soft-danger {
+    font-weight: 600;
+    font-size: 0.88rem;
+    border: 1px solid var(--border);
+    background: #f8fafc;
+    color: #475569;
+    transition: all 0.2s ease;
+}
+
+.btn-soft:hover {
+    background: rgba(79, 70, 229, 0.08);
+    color: var(--primary);
+    border-color: rgba(79, 70, 229, 0.25);
+}
+
+.btn-soft-danger:hover {
+    background: #fef2f2;
+    color: var(--danger);
+    border-color: #fecaca;
+}
+
+/* ================= قائمة الطلاب ================= */
+.legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem 1.2rem;
+    font-size: 0.8rem;
+    color: var(--muted);
+}
+
+.legend > span {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+}
+
+.students-table {
+    margin: 0;
+    font-size: 0.92rem;
+}
+
+.students-table thead th {
+    font-size: 0.78rem;
+    color: var(--muted);
+    font-weight: 700;
+    background: #f8f9fe;
+    border-bottom: 1px solid var(--border);
+    white-space: nowrap;
+    padding: 0.75rem 0.6rem;
+}
+
+.students-table td {
+    vertical-align: middle;
+    white-space: nowrap;
+    padding: 0.7rem 0.6rem;
+    border-color: #f0f2f8;
+}
+
+.students-table tbody tr {
+    transition: background 0.2s;
+}
+
+.students-table tbody tr:hover {
+    background: #fafbff;
+}
+
+.row-new {
+    animation: rowHighlight 1.6s ease;
+}
+
+@keyframes rowHighlight {
+    0% { background: rgba(79, 70, 229, 0.16); }
+    100% { background: transparent; }
+}
+
+.student-cell {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+}
+
+.avatar {
+    flex-shrink: 0;
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    font-weight: 700;
+    color: #fff;
+    background: linear-gradient(135deg, var(--primary), var(--violet));
+    font-size: 0.9rem;
+}
+
+.status-badge {
+    display: inline-block;
+    padding: 0.25rem 0.7rem;
+    border-radius: 999px;
+    font-size: 0.75rem;
+    font-weight: 700;
+}
+
+.status-pass { background: #dcfce7; color: #15803d; }
+.status-mercy { background: #fef3c7; color: #b45309; }
+.status-fail { background: #fee2e2; color: #b91c1c; }
+
+.attendance {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.25rem;
+    font-size: 0.8rem;
+    font-weight: 600;
+}
+
+.attendance-bar {
+    width: 64px;
+    height: 6px;
+    background: #e2e8f0;
+    border-radius: 99px;
+    overflow: hidden;
+}
+
+.attendance-fill {
+    height: 100%;
+    border-radius: 99px;
+}
+
+.btn-delete {
+    width: 32px;
+    height: 32px;
+    border-radius: 0.6rem;
+    border: none;
+    background: transparent;
+    color: var(--muted);
+    display: inline-grid;
+    place-items: center;
+    transition: all 0.2s;
+}
+
+.btn-delete:hover {
+    background: #fee2e2;
+    color: var(--danger);
+}
+
+/* ================= الحالات الفارغة ================= */
+.empty-state {
+    text-align: center;
+    padding: 3rem 1.5rem;
+    color: var(--muted);
+}
+
+.empty-icon {
+    width: 76px;
+    height: 76px;
+    margin: 0 auto 1rem;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    font-size: 2rem;
+    background: rgba(79, 70, 229, 0.08);
+    color: var(--primary);
+}
+
+.empty-icon.amber {
+    background: rgba(245, 158, 11, 0.12);
+    color: #d97706;
+}
+
+.empty-icon.green {
+    background: rgba(16, 185, 129, 0.12);
+    color: var(--success);
+}
+
+.empty-state h3 {
+    font-size: 1.05rem;
+    font-weight: 700;
+    color: var(--text);
+}
+
+.empty-state p {
+    font-size: 0.9rem;
+    margin: 0;
+}
+
+/* ================= التقرير ================= */
+.report-meta {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 0.5rem;
+    font-size: 0.85rem;
+    color: var(--muted);
+    margin-bottom: 1.25rem;
+}
+
+.report-stat {
+    position: relative;
+    height: 100%;
+    padding: 1.25rem 1.35rem;
+    border-radius: 1rem;
+    border: 1px solid var(--border);
+    background: #fff;
+    overflow: hidden;
+    animation: slideIn 0.4s ease;
+}
+
+.report-stat::before {
+    content: "";
+    position: absolute;
+    inset: 0 0 auto 0;
+    height: 4px;
+}
+
+.report-stat.s-count::before { background: linear-gradient(90deg, var(--primary), var(--violet)); }
+.report-stat.s-bonus::before { background: linear-gradient(90deg, var(--amber), var(--orange)); }
+.report-stat.s-avg::before { background: linear-gradient(90deg, #10b981, #06b6d4); }
+
+.report-stat .r-label {
+    font-size: 0.85rem;
+    color: var(--muted);
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+}
+
+.report-stat .r-value {
+    font-size: 2rem;
+    font-weight: 800;
+    line-height: 1.3;
+}
+
+.report-section-title {
+    font-size: 0.95rem;
+    font-weight: 700;
+    margin: 1.75rem 0 0.85rem;
+    display: flex;
+    align-items: center;
+    gap: 0.45rem;
+}
+
+.names-wrap {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+}
+
+.name-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    padding: 0.4rem 0.95rem;
+    border-radius: 999px;
+    background: #fff7ed;
+    color: #c2410c;
+    border: 1px solid #fed7aa;
+    font-weight: 600;
+    font-size: 0.88rem;
+}
+
+.grade-up {
+    color: var(--success);
+    font-weight: 700;
+}
+
+.report-table-wrap {
+    border: 1px solid var(--border);
+    border-radius: 1rem;
+    overflow: hidden;
+}
+
+/* ================= الفوتر ================= */
+.app-footer {
+    padding: 1.75rem 0;
+    color: var(--muted);
+    font-size: 0.9rem;
+    border-top: 1px solid var(--border);
+    background: #fff;
+}
+
+/* ================= التجاوب ================= */
+@media (max-width: 575.98px) {
+    .app-card-header {
+        padding: 0.95rem 1.1rem;
+    }
+
+    .stat-card {
+        padding: 0.8rem;
+        gap: 0.6rem;
+    }
+
+    .stat-icon {
+        width: 38px;
+        height: 38px;
+        font-size: 1.1rem;
+    }
+
+    .stat-value {
+        font-size: 1.3rem;
+    }
+
+    .stat-label {
+        font-size: 0.72rem;
+    }
+
+    .report-stat .r-value {
+        font-size: 1.6rem;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation: none !important;
+        transition: none !important;
+    }
+}
